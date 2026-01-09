@@ -14,6 +14,7 @@ Just listing here a couple of ideas that I hope to tackle eventually, with the a
 - **Settings refactor.** Move most of the helper-style functions in the FactionColonies class to their own static class, then use FactionColonies (as a ModSettings subclass) to store settings info. Refer to how I handle settings in my [GravLaunch Startup mod](https://github.com/matathias/GravshipLaunchWindup/blob/master/Source/GravshipLaunchWindup/Settings.cs). This would not require redoing the settings window itself, just moving some of the code and fields around.
   - Potential Benefits:
     - Easier/more performant access of settings fields: can get the field by referencing the class directly, instead of constantly having to pull the settings out of the LoadedModManager. Would reduce or eliminate the need for manual saving/writing, which can mitigate or eliminate bugs like the 1-day-tax interval bug.
+    - Can also use this as an opportunity to refactor logging, to make debug/verbose logging toggleable in the settings
   - Potential drawback:
     - Is a refactor. Would break save compatibility, and comes with all of the bug risk inherent in refactoring code.
 - **Make Settlements and Resources into Defs.** Currently Empire Settlements and Resources are entirely hard-coded. This gives them a certain amount of inflexibility: adding or even just tweaking functionality *requires* adding code and re-compiling. This can be especially troublesome for mod add-ons.
