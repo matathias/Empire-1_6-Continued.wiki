@@ -1,1 +1,25 @@
-Welcome to the Empire-1_6-Continued wiki!
+This page gives light development details for this fork of Empire, a mod for the Rimworld colony-sim video game.
+
+# Branches
+- **main**: based on the [main branch of littlertom's Empire repo](https://github.com/littlertom/Empire-1_6-Continued/tree/main), as of Jan 09 2026. Contains a handful of personal changes and fixes. Not intended for or written for public use.
+- **merge-personal-changes**: based on the [main-pre-taxfix branch of littlertom's Empire repo](https://github.com/littlertom/Empire-1_6-Continued/tree/main-pre-taxfix). Combines my personal changes with the newest changes to Empre. Not intended for or written for public use
+- **development**: also based on main-pre-taxfix, but with actual code contributions in mind. Intended to be used as a personal branch for testing changes that could eventually be merged into the main branch of the main repo
+  - **dev-directory-rearrange**: rearranges the mod directory to put the binary in 1.6/assemblies, move the source code into a top-level Source directory, and move Defs, Textures, and Languages out of the Common directory.
+    - **dev-dir_rearr-construction_desc**: changes the description of under-construction buildings in the build menu to show what building is under construction
+    - **dev-dir_rearr-xenotype_menu**: adds a "Disable All Non-Baseliner" option to the Xenotype menu in the Faction Customization window. Intended to reduce clicking for modlists with many xenotypes. Potential future plan: change the xenotype menu to be a new window where each Xenotype can be checked/unchecked, instead of using a float menu.
+
+# Ideas & Plans
+Just listing here a couple of ideas that I hope to tackle eventually, with the aim of merging to the main mod, or for personal use otherwise.
+## Major Changes
+- **Settings refactor.** Move most of the helper-style functions in the FactionColonies class to their own static class, then use FactionColonies (as a ModSettings subclass) to store settings info. Refer to how I handle settings in my [GravLaunch Startup mod](https://github.com/matathias/GravshipLaunchWindup/blob/master/Source/GravshipLaunchWindup/Settings.cs). This would not require redoing the settings window itself, just moving some of the code and fields around.
+  - Potential Benefits:
+    - Easier/more performant access of settings fields: can get the field by referencing the class directly, instead of constantly having to pull the settings out of the LoadedModManager. Would reduce or eliminate the need for manual saving/writing, which can mitigate or eliminate bugs like the 1-day-tax interval bug.
+    - Can also use this as an opportunity to refactor logging, to make debug/verbose logging toggleable in the settings
+  - Potential drawback:
+    - Is a refactor. Would break save compatibility, and comes with all of the bug risk inherent in refactoring code.
+- **Make Settlements and Resources into Defs.** Currently Empire Settlements and Resources are entirely hard-coded. This gives them a certain amount of inflexibility: adding or even just tweaking functionality *requires* adding code and re-compiling. This can be especially troublesome for mod add-ons.
+  - Potential Benefits:
+    - Turning Settlements and Resources into Defs could make them more extensible and add-on friendly. They could also be more easily tweaked for game balance without having to recompile the entire binary. (And thus more easily patched by sub-mods, too).
+    - Using Defs could be a good foundation for creating specialized settlement types, similar to Vanilla Outposts Expanded
+  - Potential drawbacks:
+    - Is a refactor. Would break save compatibility, and comes with all of the bug risk inherent in refactoring code.
