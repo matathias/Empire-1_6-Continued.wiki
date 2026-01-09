@@ -11,7 +11,7 @@ This page gives light development details for this fork of Empire, a mod for the
 # Ideas & Plans
 Just listing here a couple of ideas that I hope to tackle eventually, with the aim of merging to the main mod, or for personal use otherwise.
 ## Major Changes
-- **Settings refactor.** Move most of the helper-style functions in the FactionColonies class to their own static class, then use FactionColonies (as a ModSettings subclass) to store settings info. Refer to how I handle settings in my 
+- **Settings refactor.** Move most of the helper-style functions in the FactionColonies class to their own static class, then use FactionColonies (as a ModSettings subclass) to store settings info. Refer to how I handle settings in my [GravLaunch Startup mod](https://github.com/matathias/GravshipLaunchWindup/blob/master/Source/GravshipLaunchWindup/Settings.cs). This would not require redoing the settings window itself, just moving some of the code and fields around.
   - Potential Benefits:
     - Easier/more performant access of settings fields: can get the field by referencing the class directly, instead of constantly having to pull the settings out of the LoadedModManager. Would reduce or eliminate the need for manual saving/writing, which can mitigate or eliminate bugs like the 1-day-tax interval bug.
   - Potential drawback:
