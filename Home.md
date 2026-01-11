@@ -8,6 +8,7 @@ This page gives light development details for this fork of Empire, a mod for the
     - **dev-dir_rearr-construction_desc**: changes the description of under-construction buildings in the build menu to show what building is under construction
     - **dev-dir_rearr-xenotype_menu**: adds a "Disable All Non-Baseliner" option to the Xenotype menu in the Faction Customization window. Intended to reduce clicking for modlists with many xenotypes. Potential future plan: change the xenotype menu to be a new window where each Xenotype can be checked/unchecked, instead of using a float menu.
     - **dev-dir_rearr-bugfix_tickinterval**: Fixes a bug where if empire faction creation is put off for a while, then once it's created, the player gets bombarded with a ton of taxes and events for the time that the faction didn't exist (Note: this bug is caused by code that accounts for time skipping. This isn't a normal Rimworld feature, and it doesn't seem like an Empire feature, so I'm not sure why this code even exists.)
+    - **dev-dir_rearr-settings_refactor**: A branch to refactor the FactionColonies and FactionColoniesMod classes, with the aim of pulling non-settings functions into their own utility classes, and referencing the class directly for settings values instead of hitting the LoadedModManager.
 
 # Ideas & Plans
 Just listing here a couple of ideas that I hope to tackle eventually, with the aim of merging to the main mod, or for personal use otherwise.
@@ -24,3 +25,5 @@ Just listing here a couple of ideas that I hope to tackle eventually, with the a
     - Using Defs could be a good foundation for creating specialized settlement types, similar to Vanilla Outposts Expanded
   - Potential drawbacks:
     - Is a refactor. Would break save compatibility, and comes with all of the bug risk inherent in refactoring code.
+## Minor Changes
+- Make merchant caravan pawn generation respect the faction's xenotypes
