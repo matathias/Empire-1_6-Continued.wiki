@@ -25,5 +25,13 @@ Just listing here a couple of ideas that I hope to tackle eventually, with the a
     - Using Defs could be a good foundation for creating specialized settlement types, similar to Vanilla Outposts Expanded
   - Potential drawbacks:
     - Is a refactor. Would break save compatibility, and comes with all of the bug risk inherent in refactoring code.
+- **Settlement Window Rework.** Just a general reworking of the UI to make it easier to use and to make certain information more clear, like how many workers have been allocated/are left over, or the full math behind resource production (currently, some math is hidden from the player, and there is no indication of exactly how much resource per worker you get. You have to do that math yourself). Could also implement some of the features present in an old screenshot on the discord server from 2022, showing a prior attempt at a settlement window rework.
+  - Potential Benefits:
+    - Improved UI makes for a better experience all around
+    - Reworking the window could give room for deepening some of the tax, tithe, or building systems
+  - Potential drawbacks:
+    - Inevitably requires a lot of UI code changes, which are pretty fiddly. UI is also somewhat subjective, so what "improved UI" actually means is kinda *shrug*. I know what *I* want, but I don't know if other people want that
+  - Other notes:
+    - If go through with the settlement and resource def changes, then *some* amount of reworking of the settlement window will be necessary anyways
 ## Minor Changes
 - Make merchant caravan pawn generation respect the faction's xenotypes
