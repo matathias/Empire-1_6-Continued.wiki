@@ -11,6 +11,7 @@ This page gives light development details for this fork of Empire, a mod for the
     - **dev-dir_rearr-settings_refactor**: A branch to refactor the FactionColonies and FactionColoniesMod classes, with the aim of pulling non-settings functions into their own utility classes, and referencing the class directly for settings values instead of hitting the LoadedModManager.
       - **dev-dir_rearr-set_ref-settlement_resource_defs**: A branch to rework settlements and resources to be defined through XML defs, with the hope of making them more easily extensible.
   - **dev-ui_rework**: Rework some of the UI, namely the settlement window.
+  - **dev-caching_and_xenotypefilter**: Use more caching to improve performance, and improve the xenotype filter
 
 # Ideas & Plans
 Just listing here a couple of ideas that I hope to tackle eventually, with the aim of merging to the main mod, or for personal use otherwise.
