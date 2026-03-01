@@ -12,6 +12,7 @@ This page gives light development details for this fork of Empire, a mod for the
       - **dev-dir_rearr-set_ref-settlement_resource_defs**: A branch to rework settlements and resources to be defined through XML defs, with the hope of making them more easily extensible.
   - **dev-ui_rework**: Rework some of the UI, namely the settlement window.
   - **dev-caching_and_xenotypefilter**: Use more caching to improve performance, and improve the xenotype filter
+  - **dev-UI_main_tab_rework**: Started as a rework of the main tab window, ended up including numerous fixes and reworks, including redoing the military windows and reworking the road builder to use an MST
 
 # Ideas & Plans
 Just listing here a couple of ideas that I hope to tackle eventually, with the aim of merging to the main mod, or for personal use otherwise.
